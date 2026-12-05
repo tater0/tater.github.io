@@ -14,7 +14,6 @@
 
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    /* 还原原图中从蓝到浅紫的渐变背景 */
     background: linear-gradient(135deg, #7a91df 0%, #b0bdec 50%, #d8ddf5 100%);
     min-height: 100vh;
     color: #000;
@@ -22,10 +21,10 @@
 
   /* ================= 顶部红色警告条 ================= */
   .warning-bar {
-    background-color: #e53935; /* 醒目的红色背景 */
-    color: #ffeb3b;            /* 黄色文字 */
-    text-align: center;        /* 文字居中 */
-    padding: 12px 16px;        /* 上下留白 */
+    background-color: #e53935;
+    color: #ffeb3b;
+    text-align: center;
+    padding: 12px 16px;
     font-size: 15px;
     font-weight: bold;
     letter-spacing: 1px;
@@ -33,31 +32,28 @@
 
   /* ================= 顶部浅蓝色条 ================= */
   .top-bar {
-    height: 72px; /* 稍微加高一点，为了容纳大字号 */
+    height: 72px;
     background-color: #c9f3fb;
     display: flex;
-    align-items: center; /* 垂直居中 */
+    align-items: center;
     padding-left: 24px;
     font-family: monospace;
   }
 
-  /* Fromme 标题样式 */
   .top-bar h1 {
-    font-size: 32px; /* 字号拉大 */
-    font-weight: 800; /* 字体加粗 */
-    color: #111; /* 颜色加深，使其更显眼 */
+    font-size: 32px;
+    font-weight: 800;
+    color: #111;
     margin: 0;
-    letter-spacing: 2px; /* 增加字间距，更有设计感 */
+    letter-spacing: 2px;
   }
 
-  /* ================= 新增：人员介绍副标题 ================= */
   .top-bar .subtitle {
     font-size: 18px;
     color: #444;
-    margin-left: 16px; /* 在 Fromme 右边留出一点距离 */
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; /* 换回常规字体 */
+    margin-left: 16px;
     font-weight: 500;
-    margin-top: 6px; /* 视觉上稍微往下沉一点，与 Fromme 对齐 */
+    margin-top: 6px;
   }
 
   /* 主体内容容器 */
@@ -71,7 +67,7 @@
   .team-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 40px; /* 卡片之间的间距 */
+    gap: 40px;
   }
 
   /* ================= 合并后的横向大卡片 ================= */
@@ -79,13 +75,11 @@
     background-color: rgba(235, 239, 250, 0.6);
     border-radius: 20px;
     aspect-ratio: 2.5 / 1;
-    /* 核心修改：改为左上角对齐 */
     display: flex;
     flex-direction: column;
-    align-items: flex-start; /* 左对齐 */
-    justify-content: flex-start; /* 上对齐 */
-    padding: 24px 30px; /* 给左上角留出内边距 */
-
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 24px 30px;
     cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
@@ -100,17 +94,58 @@
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
   }
 
-  /* ================= 核心修改：卡片内名字变小 ================= */
+  /* 卡片内的职位 */
+  .member-title {
+    font-size: 1rem;
+    color: #666;
+    font-weight: 500;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  /* 卡片内名字 */
   .member-name {
-    font-size: 1.5rem; /* 字号调小 */
-    font-weight: 600; /* 稍微加粗，作为卡片标题 */
+    font-size: 1.5rem;
+    font-weight: 600;
     letter-spacing: 0.05em;
     color: #222;
   }
 
+  /* ================= 带有照片的卡片专属样式 ================= */
+  .member-card.has-photo {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between; /* 文字靠左，头像靠右 */
+  }
+
+  /* 图片容器 */
+  .photo-container {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* 圆形头像 */
+    overflow: hidden;
+    margin-left: 24px;
+    flex-shrink: 0;
+    border: 3px solid rgba(255, 255, 255, 0.8); /* 稍微加亮白边 */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background-color: #e0e0e0; /* 如果图片加载失败，显示一个灰色底色 */
+  }
+
+  .photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 保证图片不变形 */
+    display: block;
+  }
+
+  /* 文字容器 */
+  .info-container {
+    display: flex;
+    flex-direction: column;
+  }
+
   /* ---------------- 响应式适配 ---------------- */
 
-  /* 平板/手机屏幕：改为 1 列显示 */
   @media (max-width: 1024px) {
     .team-grid {
       grid-template-columns: 1fr;
@@ -118,6 +153,10 @@
     }
     .member-card {
       aspect-ratio: 3 / 1;
+    }
+    .photo-container {
+      width: 100px;
+      height: 100px;
     }
   }
 
@@ -138,10 +177,19 @@
     }
     .member-card {
       aspect-ratio: 2.5 / 1;
-      padding: 20px 24px; /* 手机端缩小内边距 */
+      padding: 20px 24px;
+    }
+    .member-title {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
     }
     .member-name {
-      font-size: 1.25rem; /* 手机端字号更小一点 */
+      font-size: 1.25rem;
+    }
+    .photo-container {
+      width: 80px;
+      height: 80px;
+      margin-left: 16px;
     }
   }
 </style>
@@ -156,7 +204,6 @@
   <!-- 顶部装饰条 -->
   <div class="top-bar">
     <h1>Fromme</h1>
-    <!-- 新增：右侧的人员介绍 -->
     <span class="subtitle">人员介绍</span>
   </div>
 
@@ -164,23 +211,32 @@
   <main class="container">
     <div class="team-grid">
 
-      <!-- 第一行：两个横向大卡片 -->
+      <!-- 第一行：带有照片的董事长卡片 -->
+      <div class="member-card has-photo">
+        <div class="info-container">
+          <div class="member-title">董事长</div>
+          <div class="member-name">FHZ</div>
+        </div>
+        <div class="photo-container">
+          <!-- 【核心修改：使用相对路径 ./img.png】 -->
+          <img src="./img.png" alt="董事长照片">
+        </div>
+      </div>
+
+      <!-- 第一行：普通卡片 -->
       <div class="member-card">
-        <div class="member-name">名字:FHZ</div>
+        <div class="member-name">名字</div>
+      </div>
+
+      <!-- 第二行 -->
+      <div class="member-card">
+        <div class="member-name">名字</div>
       </div>
       <div class="member-card">
         <div class="member-name">名字</div>
       </div>
 
-      <!-- 第二行：两个横向大卡片 -->
-      <div class="member-card">
-        <div class="member-name">名字</div>
-      </div>
-      <div class="member-card">
-        <div class="member-name">名字</div>
-      </div>
-
-      <!-- 第三行：两个横向大卡片 -->
+      <!-- 第三行 -->
       <div class="member-card">
         <div class="member-name">名字</div>
       </div>
