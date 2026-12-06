@@ -126,9 +126,9 @@
     overflow: hidden;
     margin-left: 24px;
     flex-shrink: 0;
-    border: 3px solid rgba(255, 255, 255, 0.8); /* 稍微加亮白边 */
+    border: 3px solid rgba(255, 255, 255, 0.8); 
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    background-color: #e0e0e0; /* 如果图片加载失败，显示一个灰色底色 */
+    background-color: #e0e0e0; 
   }
 
   .photo-container img {
@@ -218,22 +218,20 @@
           <div class="member-name">FHZ</div>
         </div>
         <div class="photo-container">
-          <!-- 【核心修改：使用相对路径 ./img.png】 -->
           <img src="./img.png" alt="董事长照片">
         </div>
       </div>
 
-      <!-- 第一行：普通卡片 -->
+      <!-- 第一行：普通员工卡片 -->
       <div class="member-card has-photo">
         <div class="info-container">
           <div class="member-title">员工</div>
           <div class="member-name">奶嗝大帝</div>
         </div>
         <div class="photo-container">
-          <img scr="./何.png" alt="何照片">
+          <img src="./何.png" alt="何照片">
         </div>
       </div>
-
 
       <!-- 第二行 -->
       <div class="member-card has-photo">
@@ -242,7 +240,7 @@
           <div class="member-name">邓</div>
         </div>
         <div class="photo-container">
-          <img scr="./邓.png" alt="邓照片">
+          <img src="./邓.png" alt="邓照片">
         </div>
       </div>
       <div class="member-card has-photo">
@@ -251,7 +249,7 @@
           <div class="member-name">廖</div>
         </div>
         <div class="photo-container">
-          <img scr="./廖.png" alt="廖照片">
+          <img src="./廖.png" alt="廖照片">
         </div>
       </div>
 
@@ -262,11 +260,13 @@
           <div class="member-name">何</div>
         </div>
         <div class="photo-container">
-          <img scr="./何.png" alt="何照片">
+          <img src="./何.png" alt="何照片">
         </div>
       </div>
+      
+      <!-- 第三行：普通卡片（已修复 nember-title 拼写错误） -->
       <div class="member-card">
-        <div class="nember-title">公司员工</div>
+        <div class="member-title">公司员工</div>
         <div class="member-name">Fan</div>
       </div>
 
